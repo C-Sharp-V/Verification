@@ -1,0 +1,97 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+    <PropertyGroup>
+        <TargetFramework>netstandard2.0</TargetFramework>
+        <LangVersion>14</LangVersion>
+        <Nullable>enable</Nullable>
+        <Platforms>x64</Platforms>
+
+        <AssemblyName>Verification.Package</AssemblyName>
+        <RootNamespace>CSharpV.Verification.Package</RootNamespace>
+        <Version>1.0.0</Version>
+        <Authors>David Le Bansais</Authors>
+        <Company>C-Sharp-V</Company>
+        <Product />
+        <Title>C#V Verification</Title>
+        <Description>Adds the C#V contract verification to the build of a project.</Description>
+        <Copyright>Copyright © 2026 David Le Bansais</Copyright>
+        <AssemblyVersion>1.0.0.1</AssemblyVersion>
+        <FileVersion>1.0.0.1</FileVersion>
+        <RepositoryUrl>https://github.com/C-Sharp-V/Verification</RepositoryUrl>
+
+        <NeutralLanguage>en-US</NeutralLanguage>
+        <GenerateDocumentationFile>true</GenerateDocumentationFile>
+        <TreatWarningsAsErrors>true</TreatWarningsAsErrors>
+        <EnableNETAnalyzers>true</EnableNETAnalyzers>
+        <AnalysisLevel>latest-all</AnalysisLevel>
+        <CodeAnalysisTreatWarningsAsErrors>true</CodeAnalysisTreatWarningsAsErrors>
+        <EnforceCodeStyleInBuild>true</EnforceCodeStyleInBuild>
+
+        <PackageLicenseExpression>MIT</PackageLicenseExpression>
+        <PackageIcon>package-icon.png</PackageIcon>
+        <PackageReadmeFile>README-short.md</PackageReadmeFile>
+        <PackageTags>C#V;contract;verification;Dafny</PackageTags>
+
+        <!-- The package contains no assembly, only the tools of the CAWD chain and the MSBuild files that run them. -->
+        <IncludeBuildOutput>false</IncludeBuildOutput>
+        <SuppressDependenciesWhenPacking>true</SuppressDependenciesWhenPacking>
+        <DevelopmentDependency>true</DevelopmentDependency>
+        <EnableDefaultCompileItems>false</EnableDefaultCompileItems>
+        <TargetsForTfmSpecificContentInPackage>$(TargetsForTfmSpecificContentInPackage);CawdAddToolsToPackage</TargetsForTfmSpecificContentInPackage>
+    </PropertyGroup>
+
+    <PropertyGroup Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">
+        <PackageId>C-Sharp-V.Verification-Debug</PackageId>
+        <CawdPackageSuffix>-Debug</CawdPackageSuffix>
+    </PropertyGroup>
+
+    <PropertyGroup Condition="'$(Configuration)|$(Platform)'!='Debug|x64'">
+        <PackageId>C-Sharp-V.Verification</PackageId>
+        <CawdPackageSuffix />
+    </PropertyGroup>
+
+    <!-- The versions of the tools included in the package. -->
+    <PropertyGroup>
+        <CawdBuilderVersion>1.0.0</CawdBuilderVersion>
+        <CawdCompilerVersion>1.0.0</CawdCompilerVersion>
+    </PropertyGroup>
+
+    <ItemGroup>
+        <None Include="..\.editorconfig" Link=".editorconfig" />
+        <None Include="package-icon.png" Pack="true" PackagePath="\" />
+        <None Include="README-short.md" Pack="true" PackagePath="\" />
+        <None Include="build\Verification.props" Pack="true" PackagePath="build\$(PackageId).props" />
+        <None Include="build\Verification.targets" Pack="true" PackagePath="build\$(PackageId).targets" />
+    </ItemGroup>
+
+    <!-- The runtime identifiers supported by the tools. The compiler is started as a platform executable, so the package contains a copy of each tool for each of them. -->
+    <ItemGroup>
+        <CawdRuntimeIdentifier Include="win-x64;linux-x64;linux-musl-x64;osx-x64" />
+    </ItemGroup>
+
+    <!-- The tools are dotnet tool packages, which cannot be referenced: their runtime-specific packages are only downloaded, and their content is copied in the package. -->
+    <ItemGroup>
+        <CawdTool Include="CawdBuilder" PackageId="C-Sharp-V.CawdBuilder$(CawdPackageSuffix)" Version="$(CawdBuilderVersion)" />
+        <CawdTool Include="CawdCompiler" PackageId="C-Sharp-V.CawdCompiler$(CawdPackageSuffix)" Version="$(CawdCompilerVersion)" />
+    </ItemGroup>
+
+    <ItemGroup>
+        <PackageDownload Include="C-Sharp-V.CawdBuilder$(CawdPackageSuffix).win-x64;C-Sharp-V.CawdBuilder$(CawdPackageSuffix).linux-x64;C-Sharp-V.CawdBuilder$(CawdPackageSuffix).linux-musl-x64;C-Sharp-V.CawdBuilder$(CawdPackageSuffix).osx-x64" Version="[$(CawdBuilderVersion)]" />
+        <PackageDownload Include="C-Sharp-V.CawdCompiler$(CawdPackageSuffix).win-x64;C-Sharp-V.CawdCompiler$(CawdPackageSuffix).linux-x64;C-Sharp-V.CawdCompiler$(CawdPackageSuffix).linux-musl-x64;C-Sharp-V.CawdCompiler$(CawdPackageSuffix).osx-x64" Version="[$(CawdCompilerVersion)]" />
+    </ItemGroup>
+
+    <Target Name="CawdAddToolsToPackage">
+        <ItemGroup>
+            <_CawdToolPackage Include="@(CawdTool)" RuntimeIdentifier="%(CawdRuntimeIdentifier.Identity)" />
+            <_CawdToolPackage SourceDirectory="$([MSBuild]::NormalizeDirectory('$(NuGetPackageRoot)', '$([System.String]::Copy(%(PackageId)).ToLowerInvariant()).%(RuntimeIdentifier)', '%(Version)', 'tools', 'net10.0', '%(RuntimeIdentifier)'))" />
+        </ItemGroup>
+
+        <Error Condition="!Exists('%(_CawdToolPackage.SourceDirectory)')" Text="The %(_CawdToolPackage.PackageId).%(_CawdToolPackage.RuntimeIdentifier) package, version %(_CawdToolPackage.Version), was not downloaded to %(_CawdToolPackage.SourceDirectory)." />
+
+        <ItemGroup>
+            <_CawdToolFile Include="%(_CawdToolPackage.SourceDirectory)**\*" Exclude="%(_CawdToolPackage.SourceDirectory)DotnetToolSettings.xml" Tool="%(_CawdToolPackage.Identity)" RuntimeIdentifier="%(_CawdToolPackage.RuntimeIdentifier)" />
+            <TfmSpecificPackageFile Include="@(_CawdToolFile)" PackagePath="tools\%(_CawdToolFile.RuntimeIdentifier)\%(_CawdToolFile.Tool)\%(_CawdToolFile.RecursiveDir)" />
+        </ItemGroup>
+    </Target>
+
+</Project>

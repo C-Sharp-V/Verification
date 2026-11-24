@@ -1,0 +1,28 @@
+<Project>
+
+    <!-- The tools of the CAWD chain for the platform of the .NET SDK that builds the project. -->
+    <PropertyGroup>
+        <CawdRuntimeIdentifier Condition="'$(CawdRuntimeIdentifier)' == ''">$(NETCoreSdkPortableRuntimeIdentifier)</CawdRuntimeIdentifier>
+        <CawdToolsDirectory>$([MSBuild]::NormalizeDirectory('$(MSBuildThisFileDirectory)', '..', 'tools', '$(CawdRuntimeIdentifier)'))</CawdToolsDirectory>
+        <CawdBuilderPath>$(CawdToolsDirectory)CawdBuilder\CawdBuilder.dll</CawdBuilderPath>
+        <CawdCompilerFileName>CawdCompiler</CawdCompilerFileName>
+        <CawdCompilerFileName Condition="$(CawdRuntimeIdentifier.StartsWith('win'))">CawdCompiler.exe</CawdCompilerFileName>
+    </PropertyGroup>
+
+    <!-- CawdCompilerPath stays empty if the platform is not supported, as specified by the CAWD interface. -->
+    <PropertyGroup Condition="Exists('$(CawdToolsDirectory)CawdCompiler\$(CawdCompilerFileName)')">
+        <CawdCompilerPath>$(CawdToolsDirectory)CawdCompiler\$(CawdCompilerFileName)</CawdCompilerPath>
+    </PropertyGroup>
+
+    <ItemGroup>
+        <CompilerVisibleProperty Include="CawdCompilerPath" />
+    </ItemGroup>
+
+    <!-- Default values of the options passed to the CAWD compiler. A value set before this file is imported is kept. -->
+    <PropertyGroup>
+        <csharpv_compiler_pipe_count Condition="'$(csharpv_compiler_pipe_count)' == ''">16</csharpv_compiler_pipe_count>
+        <csharpv_compiler_thread_count Condition="'$(csharpv_compiler_thread_count)' == ''">0</csharpv_compiler_thread_count>
+        <csharpv_compiler_timeout Condition="'$(csharpv_compiler_timeout)' == ''">0</csharpv_compiler_timeout>
+    </PropertyGroup>
+
+</Project>

@@ -1,0 +1,44 @@
+<Project>
+
+    <PropertyGroup Condition="'$(CawdVerify)' == 'true'">
+        <ProvideCommandLineArgs>true</ProvideCommandLineArgs>
+        <EmitCompilerGeneratedFiles>true</EmitCompilerGeneratedFiles>
+        <!-- The SDK sets this default before the targets of packages are imported, when EmitCompilerGeneratedFiles is still false. -->
+        <CompilerGeneratedFilesOutputPath Condition="'$(CompilerGeneratedFilesOutputPath)' == ''">$(IntermediateOutputPath)/generated</CompilerGeneratedFilesOutputPath>
+        <CawdArgsFile>$(IntermediateOutputPath)cawd.rsp</CawdArgsFile>
+    </PropertyGroup>
+
+    <ItemGroup Condition="'$(CawdVerify)' == 'true'">
+        <CoreCompileCache Include="CawdVerify" />
+    </ItemGroup>
+
+    <Target Name="CawdSaveCompilerArgs"
+            AfterTargets="CoreCompile"
+            Condition="'$(CawdVerify)' == 'true' and '@(CscCommandLineArgs)' != ''">
+        <WriteLinesToFile File="$(CawdArgsFile)"
+                          Lines="@(CscCommandLineArgs)"
+                          Overwrite="true"
+                          WriteOnlyWhenDifferent="true" />
+    </Target>
+
+    <Target Name="CawdCheckPlatform"
+            BeforeTargets="CawdVerify"
+            Condition="'$(CawdVerify)' == 'true' and '$(DesignTimeBuild)' != 'true' and '$(IsCrossTargetingBuild)' != 'true'">
+        <Error Condition="'$(CawdCompilerPath)' == '' or !Exists('$(CawdBuilderPath)')"
+               Code="CAWD8100"
+               Text="The C#V verification is not available for the '$(CawdRuntimeIdentifier)' platform. The supported platforms are win-x64, linux-x64, linux-musl-x64 and osx-x64." />
+    </Target>
+
+    <Target Name="CawdVerify"
+            AfterTargets="Build"
+            Condition="'$(CawdVerify)' == 'true' and '$(DesignTimeBuild)' != 'true' and '$(IsCrossTargetingBuild)' != 'true'"
+            Inputs="$(CawdArgsFile);@(Compile);@(ReferencePath);$(CawdBuilderPath);$(CawdCompilerPath)"
+            Outputs="$(IntermediateOutputPath)cawd.stamp">
+        <Exec Command="dotnet &quot;$(CawdBuilderPath)&quot; --project &quot;$(MSBuildProjectFullPath)&quot; --intermediate-output-path &quot;$(IntermediateOutputPath.TrimEnd('\/'))&quot; --compiler-path &quot;$(CawdCompilerPath)&quot; --args &quot;$(CawdArgsFile)&quot; --pipe-count &quot;$(csharpv_compiler_pipe_count)&quot; --thread-count &quot;$(csharpv_compiler_thread_count)&quot; --timeout &quot;$(csharpv_compiler_timeout)&quot;" IgnoreExitCode="true">
+            <Output TaskParameter="ExitCode" PropertyName="CawdExitCode" />
+        </Exec>
+        <Error Condition="'$(CawdExitCode)' != '0'" Code="CAWD8000" Text="The contract verification failed." />
+        <Touch Files="$(IntermediateOutputPath)cawd.stamp" AlwaysCreate="true" />
+    </Target>
+
+</Project>
