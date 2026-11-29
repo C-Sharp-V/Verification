@@ -16,6 +16,8 @@
 
     <ItemGroup>
         <CompilerVisibleProperty Include="CawdCompilerPath" />
+        <CompilerVisibleProperty Include="MSBuildProjectFullPath" />
+        <CompilerVisibleProperty Include="IntermediateOutputPath" />
     </ItemGroup>
 
     <!-- Default values of the options passed to the CAWD compiler. A value set before this file is imported is kept. -->
@@ -24,5 +26,12 @@
         <csharpv_compiler_thread_count Condition="'$(csharpv_compiler_thread_count)' == ''">0</csharpv_compiler_thread_count>
         <csharpv_compiler_timeout Condition="'$(csharpv_compiler_timeout)' == ''">0</csharpv_compiler_timeout>
     </PropertyGroup>
+
+    <!-- The CAWD builder receives these values on its command line, the CAWD analyzer reads them from the editorconfig file. -->
+    <ItemGroup>
+        <CompilerVisibleProperty Include="csharpv_compiler_pipe_count" />
+        <CompilerVisibleProperty Include="csharpv_compiler_thread_count" />
+        <CompilerVisibleProperty Include="csharpv_compiler_timeout" />
+    </ItemGroup>
 
 </Project>

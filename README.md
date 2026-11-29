@@ -2,13 +2,15 @@
 
 The C#V Verification package is the only package a project references to enable the C#V contract verification. It contains the tools of the Contract Analysis With Dafny (CAWD) chain that run during the build, and the MSBuild files that run them.
 
+The package is described in detail in the [C#V Verification specification](Doc/CSharpV-Verification-Specifications.md).
+
 ## Setup
 
 1. Reference the package:
 
 ```xml
 <ItemGroup>
-    <PackageReference Include="C-Sharp-V.Verification" Version="1.0.0" />
+    <PackageReference Include="C-Sharp-V.Verification" Version="1.1.0" />
 </ItemGroup>
 ```
 
@@ -43,7 +45,7 @@ The verification can also be enabled from the command line, with `-p:CawdVerify=
 
 The tools are published as dotnet tool packages, one for each runtime identifier. Such packages cannot be referenced, so the project downloads them with `PackageDownload` and copies their content in `tools/{rid}/{tool}` when it is packed. The versions of the tools are set in `Verification.Package.csproj` (`CawdBuilderVersion` and `CawdCompilerVersion`).
 
-The `.props` file selects the tools for the platform of the .NET SDK that builds the project (`NETCoreSdkPortableRuntimeIdentifier`), and sets `CawdCompilerPath`. On another platform, the build fails with the `CAWD8100` error when the verification is enabled.
+The `.props` file selects the tools for the platform of the .NET SDK that builds the project (`NETCoreSdkPortableRuntimeIdentifier`), and sets `CawdCompilerPath`. It makes `CawdCompilerPath`, `MSBuildProjectFullPath`, `IntermediateOutputPath` and the three `csharpv_compiler_*` options visible to Roslyn, so that the CAWD analyzer can read them. On another platform, the build fails with the `CAWD8100` error when the verification is enabled.
 
 ## Packing
 
