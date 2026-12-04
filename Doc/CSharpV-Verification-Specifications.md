@@ -28,7 +28,7 @@ To enable the contract verification, the project must be modified as follows:
 
 ```xml
 <ItemGroup>
-    <PackageReference Include="C-Sharp-V.Verification" Version="1.1.0" />
+    <PackageReference Include="C-Sharp-V.Verification" Version="1.2.0" />
 </ItemGroup>
 ```
 

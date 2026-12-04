@@ -14,7 +14,7 @@ The project platform must be `x64`. `AnyCPU` is *not* supported.
 
 ```xml
 <ItemGroup>
-    <PackageReference Include="C-Sharp-V.Verification" Version="1.1.0" />
+    <PackageReference Include="C-Sharp-V.Verification" Version="1.2.0" />
 </ItemGroup>
 ```
 

@@ -20,7 +20,7 @@ The project platform must be `x64`. `AnyCPU` is *not* supported.
 
 ```xml
 <ItemGroup>
-    <PackageReference Include="C-Sharp-V.Verification" Version="1.1.0" />
+    <PackageReference Include="C-Sharp-V.Verification" Version="1.2.0" />
 </ItemGroup>
 ```
 
@@ -243,7 +243,6 @@ public enum ConditionSource
 This section lists the current limitations of C#V.
 
 + Not all C# features are supported. For example, most `ref struct` types are not supported. For a summary and the complete list, see [this section of the translation library](https://github.com/C-Sharp-V/CawdTranslation/blob/master/Doc/CAWD-TranslationLibrary-Specifications.md#unsupported-feature-codes).
-+ The compiler only works for small projects. This is a choice to make the architecture of the toolchain simpler, and the limit will be lifted eventually.
 + `AnyCPU` is not supported, only `x64`.
 + No 3rd-party library is supported yet. For a library to be supported it must be referenced in the contract catalog, and currently this catalog only contains the .NET runtime. It is only a matter of time before the catalog includes some 3rd-party libraries as well.
 

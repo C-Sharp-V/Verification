@@ -8,15 +8,15 @@
 
         <AssemblyName>Verification.Package</AssemblyName>
         <RootNamespace>CSharpV.Verification.Package</RootNamespace>
-        <Version>1.1.0</Version>
+        <Version>1.2.0</Version>
         <Authors>David Le Bansais</Authors>
         <Company>C-Sharp-V</Company>
         <Product />
         <Title>C#V Verification</Title>
         <Description>Adds the C#V contract verification to the build of a project.</Description>
         <Copyright>Copyright © 2026 C-Sharp-V</Copyright>
-        <AssemblyVersion>1.1.0.6</AssemblyVersion>
-        <FileVersion>1.1.0.6</FileVersion>
+        <AssemblyVersion>1.2.0.7</AssemblyVersion>
+        <FileVersion>1.2.0.7</FileVersion>
         <RepositoryUrl>https://github.com/C-Sharp-V/Verification</RepositoryUrl>
 
         <NeutralLanguage>en-US</NeutralLanguage>
@@ -52,8 +52,8 @@
 
     <!-- The versions of the tools included in the package. -->
     <PropertyGroup>
-        <CawdBuilderVersion>1.0.0</CawdBuilderVersion>
-        <CawdCompilerVersion>1.0.4</CawdCompilerVersion>
+        <CawdBuilderVersion>1.1.0</CawdBuilderVersion>
+        <CawdCompilerVersion>1.1.0</CawdCompilerVersion>
     </PropertyGroup>
 
     <ItemGroup>
