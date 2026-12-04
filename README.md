@@ -39,7 +39,7 @@ C#V relies on this property to verify the documentation tags.
 4. Enable the verification. We recommend doing it in a dedicated configuration since it is a lengthy operation:
 
 ```xml
-<PropertyGroup Condition="'$(Configuration)'=='Verification'">
+<PropertyGroup Condition="'$(Configuration)|$(Platform)'=='Verification|x64'">
     <CawdVerify>true</CawdVerify>
 </PropertyGroup>
 ```
