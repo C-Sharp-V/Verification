@@ -1,5 +1,8 @@
 # C#V Verification
 
+[![Build status](https://ci.appveyor.com/api/projects/status/5ju70pv9ous66y69?svg=true)](https://ci.appveyor.com/project/dlebansais/verification)
+[![NuGet](https://img.shields.io/nuget/v/C-Sharp-V.Verification.svg)](https://www.nuget.org/packages/C-Sharp-V.Verification)
+
 Use the C#V Verification package in your project to enable the C#V contract verification. The package contains the toolchain that runs the verifier and reports verification errors at compilation time.
 
 In addition to that, a separate [analyzer][csharpv-analyzer] package can be installed to report errors in the IDE.
@@ -26,7 +29,7 @@ The .NET tool does not include the Z3 solver that Dafny uses: as that section ex
 
 ```xml
 <ItemGroup>
-    <PackageReference Include="C-Sharp-V.Verification" Version="1.2.0" />
+    <PackageReference Include="C-Sharp-V.Verification" Version="1.2.1" />
 </ItemGroup>
 ```
 

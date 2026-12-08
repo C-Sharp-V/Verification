@@ -17,6 +17,7 @@
         <Copyright>Copyright © 2026 C-Sharp-V</Copyright>
         <AssemblyVersion>1.2.1.8</AssemblyVersion>
         <FileVersion>1.2.1.8</FileVersion>
+        <PackageProjectUrl>https://github.com/C-Sharp-V/Verification</PackageProjectUrl>
         <RepositoryUrl>https://github.com/C-Sharp-V/Verification</RepositoryUrl>
 
         <NeutralLanguage>en-US</NeutralLanguage>
