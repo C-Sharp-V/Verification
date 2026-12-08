@@ -14,7 +14,13 @@ The project platform must be `x64`. `AnyCPU` is *not* supported.
 
 ## Setup
 
-1. Install Dafny. Instructions can found [here](https://dafny.org/latest/Installation), and most users can refer to the "NuGet (Binary)" section in that page. C#V relies on Dafny for the verification step.
+1. Install Dafny 4.11. C#V relies on Dafny for the verification step. Instructions can be found [here](https://dafny.org/latest/Installation), and most users can refer to the "NuGet (Binary)" section in that page, with the version given explicitly:
+
+```text
+dotnet tool install --global Dafny --version 4.11.0
+```
+
+The .NET tool does not include the Z3 solver that Dafny uses: as that section explains, also install [Z3 4.12.1](https://github.com/Z3Prover/z3/releases/tag/z3-4.12.1) and add its `bin` folder to the `PATH`. Alternatively, the Windows release of Dafny, [dafny-4.11.0-x64-windows-2022.zip](https://github.com/dafny-lang/dafny/releases/tag/v4.11.0), includes Z3: extract it and add its `dafny` folder to the `PATH`.
 
 2. Reference the package:
 
