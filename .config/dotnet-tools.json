@@ -1,0 +1,20 @@
+{
+  "version": 1,
+  "isRoot": true,
+  "tools": {
+    "c-sharp-v.cawdbuilder": {
+      "version": "1.1.1",
+      "commands": [
+        "CawdBuilder"
+      ],
+      "rollForward": false
+    },
+    "c-sharp-v.cawdcompiler": {
+      "version": "1.1.1",
+      "commands": [
+        "CawdCompiler"
+      ],
+      "rollForward": false
+    }
+  }
+}
