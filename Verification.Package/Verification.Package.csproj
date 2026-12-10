@@ -51,10 +51,11 @@
         <CawdPackageSuffix />
     </PropertyGroup>
 
-    <!-- The versions of the tools included in the package. -->
+    <!-- The versions of the tools included in the package, read from the tool manifest, where Dependabot updates them: it does not update PackageDownload items, and a tool package cannot be a PackageReference. -->
     <PropertyGroup>
-        <CawdBuilderVersion>1.1.1</CawdBuilderVersion>
-        <CawdCompilerVersion>1.1.1</CawdCompilerVersion>
+        <CawdToolManifest>$([System.IO.File]::ReadAllText('$(MSBuildThisFileDirectory)..\.config\dotnet-tools.json'))</CawdToolManifest>
+        <CawdBuilderVersion>$([System.Text.RegularExpressions.Regex]::Match($(CawdToolManifest), '"c-sharp-v\.cawdbuilder"\s*:\s*\{[^}]*?"version"\s*:\s*"([^"]+)"').Groups[1].Value)</CawdBuilderVersion>
+        <CawdCompilerVersion>$([System.Text.RegularExpressions.Regex]::Match($(CawdToolManifest), '"c-sharp-v\.cawdcompiler"\s*:\s*\{[^}]*?"version"\s*:\s*"([^"]+)"').Groups[1].Value)</CawdCompilerVersion>
     </PropertyGroup>
 
     <ItemGroup>
@@ -80,6 +81,10 @@
         <PackageDownload Include="C-Sharp-V.CawdBuilder$(CawdPackageSuffix).win-x64;C-Sharp-V.CawdBuilder$(CawdPackageSuffix).linux-x64;C-Sharp-V.CawdBuilder$(CawdPackageSuffix).linux-musl-x64;C-Sharp-V.CawdBuilder$(CawdPackageSuffix).osx-x64" Version="[$(CawdBuilderVersion)]" />
         <PackageDownload Include="C-Sharp-V.CawdCompiler$(CawdPackageSuffix).win-x64;C-Sharp-V.CawdCompiler$(CawdPackageSuffix).linux-x64;C-Sharp-V.CawdCompiler$(CawdPackageSuffix).linux-musl-x64;C-Sharp-V.CawdCompiler$(CawdPackageSuffix).osx-x64" Version="[$(CawdCompilerVersion)]" />
     </ItemGroup>
+
+    <Target Name="CawdCheckToolVersions" BeforeTargets="CollectPackageDownloads;Build">
+        <Error Condition="'%(CawdTool.Version)' == ''" Text="The version of the %(CawdTool.PackageId) tool was not found in .config\dotnet-tools.json." />
+    </Target>
 
     <Target Name="CawdAddToolsToPackage">
         <ItemGroup>
