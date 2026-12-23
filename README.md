@@ -29,7 +29,7 @@ The .NET tool does not include the Z3 solver that Dafny uses: as that section ex
 
 ```xml
 <ItemGroup>
-    <PackageReference Include="C-Sharp-V.Verification" Version="1.2.3" />
+    <PackageReference Include="C-Sharp-V.Verification" Version="1.2.4" />
 </ItemGroup>
 ```
 
