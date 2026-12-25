@@ -8,15 +8,15 @@
 
         <AssemblyName>Verification.Package</AssemblyName>
         <RootNamespace>CSharpV.Verification.Package</RootNamespace>
-        <Version>1.2.4</Version>
+        <Version>1.2.5</Version>
         <Authors>David Le Bansais</Authors>
         <Company>C-Sharp-V</Company>
         <Product />
         <Title>C#V Verification</Title>
         <Description>Adds the C#V contract verification to the build of a project.</Description>
         <Copyright>Copyright © 2026 C-Sharp-V</Copyright>
-        <AssemblyVersion>1.2.4.11</AssemblyVersion>
-        <FileVersion>1.2.4.11</FileVersion>
+        <AssemblyVersion>1.2.5.12</AssemblyVersion>
+        <FileVersion>1.2.5.12</FileVersion>
         <PackageProjectUrl>https://github.com/C-Sharp-V/Verification</PackageProjectUrl>
         <RepositoryUrl>https://github.com/C-Sharp-V/Verification</RepositoryUrl>
 
