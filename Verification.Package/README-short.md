@@ -74,5 +74,5 @@ See the [full documentation][csharpv-verification-readme] for the list of docume
 
 To verify code with loops, you may also need the [C-Sharp-V.LoopInvariant][csharpv-loopinvariant] package, which lets you write loop invariants in plain C#.
 
-[csharpv-verification-readme]: https://github.com/C-Sharp-V/Verification/blob/master/README.md
+[csharpv-verification-readme]: https://github.com/C-Sharp-V/Verification#readme
 [csharpv-loopinvariant]: https://github.com/C-Sharp-V/LoopInvariant#readme
