@@ -72,4 +72,7 @@ The verification can also be enabled from the command line, with `-p:CawdVerify=
 
 See the [full documentation][csharpv-verification-readme] for the list of documentation tags this package supports.
 
+To verify code with loops, you may also need the [C-Sharp-V.LoopInvariant][csharpv-loopinvariant] package, which lets you write loop invariants in plain C#.
+
 [csharpv-verification-readme]: https://github.com/C-Sharp-V/Verification/blob/master/README.md
+[csharpv-loopinvariant]: https://github.com/C-Sharp-V/LoopInvariant#readme

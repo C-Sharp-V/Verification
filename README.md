@@ -198,7 +198,9 @@ where
 
 A type can have several `<invariant>` tags: its invariant is the conjunction of their conditions. The invariant of a class also applies to the classes that derive from it, directly or indirectly. For a partial type, the tags of all its parts apply.
 
-In this version, the condition can read only state that doesn't change after the construction of the instance.
+The condition can read only state that doesn't change after the construction of the instance or, in a class, state that only the code of the same assembly can change, such as a property with a `private` or `internal` `set` accessor.
+
+The members that change this state must keep the invariant: it can be broken between two assignments, but it must hold when the member calls another member and when it ends.
 
 Example:
 
@@ -212,6 +214,47 @@ public record AssemblyContract(string Name, ImmutableArray<NamespaceContract> Na
     public ImmutableArray<NamespaceContract> Namespaces { get; init => field = value.IsDefault ? [] : value; } = Namespaces.IsDefault ? [] : Namespaces;
 }
 ```
+
+### Loop invariants
+
+The verifier knows nothing about the variables that a loop assigns, in the body and after the loop. If a postcondition depends on what the loop computed, or if a counter must be proved not to overflow, add loop invariants: conditions that remain true at each iteration. A loop that doesn't need them is verified without any.
+
+Loop invariants are not documentation tags. They are written in plain C#, as calls of `Loop.Invariant`, a method provided by a separate package, [C-Sharp-V.LoopInvariant][csharpv-loopinvariant].
+
+Example:
+
+```cs
+using CSharpV.Contracts;
+
+public static class ArrayStatistics
+{
+    /// <precondition cref="ArgumentNullException" condition="values is not null"/>
+    /// <postcondition condition="0 &lt;= result &amp;&amp; result &lt;= values.Length">
+    /// The count is at most the number of elements.
+    /// </postcondition>
+    public static int CountAbove(int[] values, int threshold)
+    {
+        ArgumentNullException.ThrowIfNull(values);
+
+        int count = 0;
+        foreach (int value in values)
+        {
+            Loop.Invariant(0 <= count && count <= values.Position);
+
+            if (value > threshold)
+                count = count + 1;
+        }
+
+        return count;
+    }
+}
+```
+
+In the invariant, `values.Position` is the number of elements that the loop has already processed. Without the invariant, the postcondition cannot be proved.
+
+Critically, the calls have no effect at runtime: an attribute on the `Invariant` method removes them from the final binary, ensuring that the condition is not evaluated.
+
+See the [readme of the package][csharpv-loopinvariant] for the setup and the complete rules, and the [Statistics demo][csharpv-statistics-demo] for more examples.
 
 ### Excluding types and members from verification
 
@@ -257,3 +300,5 @@ This section lists the current limitations of C#V.
 
 [csharpv-analyzer]: https://github.com/C-Sharp-V/Analyzer
 [csharpv-compiler]: https://github.com/C-Sharp-V/roslyn
+[csharpv-loopinvariant]: https://github.com/C-Sharp-V/LoopInvariant#readme
+[csharpv-statistics-demo]: https://github.com/C-Sharp-V/Demo/blob/master/Statistics/README.md
