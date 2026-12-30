@@ -301,4 +301,4 @@ This section lists the current limitations of C#V.
 [csharpv-analyzer]: https://github.com/C-Sharp-V/Analyzer
 [csharpv-compiler]: https://github.com/C-Sharp-V/roslyn
 [csharpv-loopinvariant]: https://github.com/C-Sharp-V/LoopInvariant#readme
-[csharpv-statistics-demo]: https://github.com/C-Sharp-V/Demo/blob/master/Statistics/README.md
+[csharpv-statistics-demo]: https://github.com/C-Sharp-V/Demo/tree/master/Statistics#readme
